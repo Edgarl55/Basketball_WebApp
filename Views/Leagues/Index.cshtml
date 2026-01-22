@@ -1,0 +1,70 @@
+﻿@model IEnumerable<Basketball_WebApp.Models.Continent>
+
+@{
+    ViewData["Title"] = "Leagues";
+}
+
+<div class="container mt-4 fade-in">
+    <h2 class="mb-4 text-primary fw-bold"><i class="bi bi-globe me-2"></i>Leagues</h2>
+
+    @foreach (var continent in Model)
+    {
+        <div class="card shadow-sm mb-5">
+            <div class="card-header bg-light fw-bold text-uppercase text-primary" style="letter-spacing: 1px;">
+                @continent.Name
+            </div>
+            <div class="card-body p-4">
+                <div class="row">
+                    @foreach (var country in continent.Countries
+                                    .Where(c => c.Leagues.Any())
+                                    .OrderBy(c => c.Name))
+                    {
+                        foreach (var league in country.Leagues.OrderBy(l => l.Name))
+                        {
+                            <div class="col-md-6 col-lg-4 mb-3">
+                                <a asp-action="Details" asp-route-id="@league.LeagueId" class="text-decoration-none">
+
+                                    <div class="card h-100 shadow-sm hover-lift border-0 bg-white">
+                                        <div class="card-body d-flex align-items-center p-3">
+
+                                            @if (!string.IsNullOrEmpty(league.LogoUrl))
+                                            {
+                                                <img src="@league.LogoUrl" alt="@league.Name" class="me-3"
+                                                     style="width: 45px; height: 45px; object-fit: contain;">
+                                            }
+                                            else
+                                            {
+                                                <div class="me-3 d-flex align-items-center justify-content-center text-white bg-primary rounded-circle fw-bold"
+                                                     style="width: 45px; height: 45px;">
+                                                    @league.Abbreviation.Substring(0, 1)
+                                                </div>
+                                            }
+
+                                            <div class="overflow-hidden">
+                                                <h6 class="mb-1 fw-bold text-dark text-truncate" title="@league.Name">
+                                                    @league.Name
+                                                </h6>
+
+                                                <div class="d-flex align-items-center">
+                                                    <img src="https://flagcdn.com/20x15/@(country.Alpha2Code.ToLower()).png"
+                                                         alt="@country.Name"
+                                                         class="me-2 rounded-1 shadow-sm" />
+                                                    <small class="text-muted" style="font-size: 0.8rem;">
+                                                        @country.Name
+                                                    </small>
+                                                </div>
+                                            </div>
+
+                                            <i class="bi bi-chevron-right ms-auto text-primary"></i>
+                                        </div>
+                                    </div>
+
+                                </a>
+                            </div>
+                        }
+                    }
+                </div>
+            </div>
+        </div>
+    }
+</div>

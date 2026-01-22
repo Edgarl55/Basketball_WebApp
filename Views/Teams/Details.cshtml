@@ -1,0 +1,97 @@
+﻿@model Basketball_WebApp.Models.Team
+
+@{
+    ViewData["Title"] = "Team Details";
+}
+
+<div class="container mt-4 fade-in">
+    <div class="card shadow-sm mb-4">
+        <div class="card-body p-4">
+            <div class="d-flex justify-content-between align-items-start border-bottom pb-3 mb-4">
+                <h2 style="color: var(--primary-color);">
+                    @if (!string.IsNullOrEmpty(Model.LogoUrl))
+                    {
+                        <img src="@Model.LogoUrl" alt="logo" style="height: 40px; margin-right: 10px;" />
+                    }
+                    @Html.DisplayFor(model => model.Name)
+                </h2>
+                <div>
+                    <a asp-action="Edit" asp-route-id="@Model.TeamId" class="btn btn-warning">
+                        <i class="bi bi-pencil me-1"></i>Edit
+                    </a>
+                    <a asp-action="Index" class="btn btn-secondary ms-2">Back to List</a>
+                </div>
+            </div>
+
+            <dl class="row">
+                <dt class="col-sm-3 text-muted">League</dt>
+                <dd class="col-sm-9 fw-bold">@Html.DisplayFor(model => model.League.Name)</dd>
+
+                <dt class="col-sm-3 text-muted">City</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.City)</dd>
+
+                <dt class="col-sm-3 text-muted">Abbreviation</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Abbreviation)</dd>
+
+                <dt class="col-sm-3 text-muted">Arena</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Arena)</dd>
+
+                <dt class="col-sm-3 text-muted">Logo URL</dt>
+                <dd class="col-sm-9 text-break">@Html.DisplayFor(model => model.LogoUrl)</dd>
+            </dl>
+        </div>
+    </div>
+
+    @* Historical Results Table *@
+    <div class="card shadow-sm">
+        <div class="card-header py-3" style="border-bottom: 1px solid var(--border-color);">
+            <h5 class="mb-0 fw-bold" style="color: var(--primary-color);">
+                <i class="bi bi-clock-history me-2"></i>Historical Season Results
+            </h5>
+        </div>
+        <div class="card-body p-0">
+            @if (Model.Standings != null && Model.Standings.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover table-striped mb-0">
+                        <thead>
+                            <tr>
+                                <th class="ps-3">Season</th>
+                                <th class="text-center">GP</th>
+                                <th class="text-center text-success">W</th>
+                                <th class="text-center text-danger">L</th>
+                                <th class="text-center">+/-</th>
+                                <th class="text-center fw-bold">PTS</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var standing in Model.Standings.OrderByDescending(s => s.Season?.Name))
+                            {
+                                <tr>
+                                    <td class="ps-3 fw-bold">@standing.Season?.Name</td>
+                                    <td class="text-center">@standing.GamesPlayed</td>
+                                    <td class="text-center text-success fw-bold">@standing.Wins</td>
+                                    <td class="text-center text-danger fw-bold">@standing.Losses</td>
+                                    @{
+                                        var diff = (standing.GoalsFor ?? 0) - (standing.GoalsAgainst ?? 0);
+                                        var diffColor = diff >= 0 ? "text-success" : "text-danger";
+                                    }
+                                    <td class="text-center @diffColor small">
+                                        @(diff > 0 ? "+" : "")@diff
+                                    </td>
+                                    <td class="text-center fw-bold">@standing.Points</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="p-4 text-center text-muted">
+                    <i class="bi bi-info-circle me-2"></i>No historical results found.
+                </div>
+            }
+        </div>
+    </div>
+</div>

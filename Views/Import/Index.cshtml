@@ -1,0 +1,142 @@
+﻿@{
+    ViewData["Title"] = "Import Data";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">
+        <i class="bi bi-download me-2"></i>Import Basketball Data
+    </h2>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show">
+            <i class="bi bi-check-circle me-2"></i>@TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show">
+            <i class="bi bi-exclamation-triangle me-2"></i>@TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <!-- Current Database Stats -->
+    <div class="row mb-4">
+        <div class="col-md-2">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h4>@ViewBag.ContinentCount</h4>
+                    <small>Continents</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-2">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h4>@ViewBag.CountryCount</h4>
+                    <small>Countries</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-2">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h4>@ViewBag.LeagueCount</h4>
+                    <small>Leagues</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-2">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h4>@ViewBag.TeamCount</h4>
+                    <small>Teams</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-2">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h4>@ViewBag.SeasonCount</h4>
+                    <small>Seasons</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-2">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h4>@ViewBag.StandingCount</h4>
+                    <small>Standings</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- STEP 1: Import Continents & Countries -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">
+                        <span class="badge bg-light text-primary me-2">1</span>
+                        Import Continents & Countries (via API)
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <p>Import all continents and 250+ countries from REST Countries API (FREE, no key needed!)</p>
+                    <p class="text-muted"><small>This will get all continents, countries, and flag URLs automatically.</small></p>
+                    <form asp-action="ImportContinentsAndCountries" method="post">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="bi bi-cloud-download me-2"></i>Import from API
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Next Steps Info -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0"><i class="bi bi-info-circle me-2"></i>Next Steps</h5>
+                </div>
+                <div class="card-body">
+                    <p><strong>After importing continents & countries:</strong></p>
+                    <ol>
+                        <li>Go to <a asp-controller="Leagues" asp-action="Create">Add League</a> to manually add leagues</li>
+                        <li>Go to <a asp-controller="Teams" asp-action="Create">Add Team</a> to manually add teams</li>
+                        <li>Go to <a asp-controller="Seasons" asp-action="Create">Add Season</a> to add seasons</li>
+                        <li>Upload standings CSV (coming soon)</li>
+                    </ol>
+                    <p class="text-muted mb-0"><small>CSV upload functionality will be added for Leagues, Teams, Seasons, and Standings.</small></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Danger Zone -->
+    <div class="row">
+        <div class="col-md-6 offset-md-3">
+            <div class="card border-danger">
+                <div class="card-header bg-danger text-white">
+                    <h5 class="mb-0"><i class="bi bi-exclamation-triangle me-2"></i>Danger Zone</h5>
+                </div>
+                <div class="card-body text-center">
+                    <p class="text-danger"><strong>Delete ALL data</strong></p>
+                    <form asp-action="ClearAllData" method="post" onsubmit="return confirm('Are you absolutely sure? This will delete EVERYTHING!');">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-danger">
+                            <i class="bi bi-trash me-2"></i>Clear All Data
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

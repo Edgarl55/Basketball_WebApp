@@ -1,0 +1,600 @@
+/* ============================================
+   BASE STYLES
+   ============================================ */
+
+html {
+    position: relative;
+    min-height: 100%;
+    font-size: 100%; /* Default font size */
+}
+
+body {
+    margin-bottom: 60px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+    /* ============================================
+   THEME: ORIGINAL (Navy & Orange)
+   ============================================ */
+
+    .theme-original,
+    body:not([class*="theme-"]) {
+        --bg-color: #ffffff;
+        --text-color: #000000;
+        --primary-color: rgb(0, 0, 128); /* Navy */
+        --secondary-color: rgb(255, 128, 0); /* Orange */
+        --card-bg: #f8f9fa;
+        --hover-bg: rgba(0, 0, 128, 0.1);
+        --border-color: #dee2e6;
+        background-color: var(--bg-color);
+        color: var(--text-color);
+    }
+
+        .theme-original .navbar,
+        body:not([class*="theme-"]) .navbar {
+            background-color: rgb(0, 0, 128) !important;
+        }
+
+        .theme-original .btn-primary,
+        body:not([class*="theme-"]) .btn-primary {
+            background-color: rgb(255, 128, 0);
+            border-color: rgb(255, 128, 0);
+        }
+
+            .theme-original .btn-primary:hover,
+            body:not([class*="theme-"]) .btn-primary:hover {
+                background-color: rgb(230, 110, 0);
+                border-color: rgb(230, 110, 0);
+                transform: scale(1.05);
+            }
+
+        .theme-original .card,
+        body:not([class*="theme-"]) .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+        }
+
+        .theme-original .text-primary,
+        body:not([class*="theme-"]) .text-primary {
+            color: rgb(255, 128, 0) !important;
+        }
+
+        .theme-original .bg-primary,
+        body:not([class*="theme-"]) .bg-primary {
+            background-color: rgb(0, 0, 128) !important;
+        }
+
+        .theme-original .footer,
+        body:not([class*="theme-"]) .footer {
+            background-color: rgb(0, 0, 128);
+            color: white;
+        }
+
+        .theme-original a:hover,
+        body:not([class*="theme-"]) a:hover {
+            color: rgb(255, 128, 0);
+            transition: color 0.2s ease;
+        }
+
+/* ============================================
+   THEME: BLACK (UPDATED: White Borders)
+   ============================================ */
+
+.theme-black {
+    --bg-color: #000000;
+    --text-color: #ffffff;
+    --primary-color: #ffffff; /* White Headers */
+    --secondary-color: #333333;
+    --card-bg: #1a1a1a;
+    --hover-bg: rgba(255, 255, 255, 0.1);
+    --border-color: #ffffff; /* White Border for visibility */
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+    .theme-black .navbar {
+        background-color: #1a1a1a !important;
+        border-bottom: 1px solid #ffffff;
+    }
+
+    .theme-black .btn-primary {
+        background-color: #ffffff;
+        border-color: #ffffff;
+        color: #000000;
+    }
+
+        .theme-black .btn-primary:hover {
+            background-color: #e0e0e0;
+            border-color: #e0e0e0;
+            transform: scale(1.05);
+        }
+
+    /* Cards get White Borders */
+    .theme-black .card {
+        background-color: var(--card-bg);
+        border: 1px solid #ffffff !important;
+        color: #ffffff;
+    }
+
+    /* Tables get White Text & Borders */
+    .theme-black .table {
+        color: #ffffff !important;
+        border-color: #ffffff !important;
+    }
+
+    .theme-black .table-dark {
+        background-color: #000000;
+    }
+
+    .theme-black .table-striped tbody tr:nth-of-type(odd) {
+        background-color: rgba(255, 255, 255, 0.05);
+    }
+
+    .theme-black .table-hover tbody tr:hover {
+        background-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .theme-black .text-muted {
+        color: #bbbbbb !important; /* Lighter gray for visibility */
+    }
+
+    .theme-black .footer {
+        background-color: #1a1a1a;
+        border-top: 1px solid #ffffff;
+    }
+
+    .theme-black a {
+        color: #ffffff;
+    }
+
+        .theme-black a:hover {
+            color: #cccccc;
+            transition: color 0.2s ease;
+        }
+
+    /* Inputs get White Borders */
+    .theme-black .form-control,
+    .theme-black .form-select {
+        background-color: #1a1a1a;
+        border: 1px solid #ffffff !important;
+        color: #ffffff;
+    }
+
+        .theme-black .form-control:focus,
+        .theme-black .form-select:focus {
+            background-color: #1a1a1a;
+            border-color: #ffffff;
+            color: #ffffff;
+            box-shadow: 0 0 0 0.25rem rgba(255, 255, 255, 0.25);
+        }
+
+        .theme-black .form-control::placeholder {
+            color: #bbbbbb;
+        }
+
+/* ============================================
+   THEME: YELLOW (Yellow & Black)
+   ============================================ */
+
+.theme-yellow {
+    --bg-color: rgb(255, 255, 0);
+    --text-color: #000000;
+    --primary-color: #000000;
+    --secondary-color: #cccc00;
+    --card-bg: #ffff99;
+    --hover-bg: rgba(0, 0, 0, 0.05);
+    --border-color: #000000; /* Distinct black border */
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+    .theme-yellow .navbar {
+        background-color: #000000 !important;
+    }
+
+    .theme-yellow .btn-primary {
+        background-color: #000000;
+        border-color: #000000;
+        color: rgb(255, 255, 0);
+    }
+
+        .theme-yellow .btn-primary:hover {
+            background-color: #333333;
+            border-color: #333333;
+            transform: scale(1.05);
+        }
+
+    .theme-yellow .card {
+        background-color: var(--card-bg);
+        border: 2px solid #000000;
+    }
+
+    .theme-yellow .text-primary {
+        color: #000000 !important;
+    }
+
+    .theme-yellow .bg-primary {
+        background-color: #000000 !important;
+    }
+
+    .theme-yellow .table {
+        color: #000000;
+        border-color: #000000;
+    }
+
+    .theme-yellow .table-dark {
+        background-color: #cccc00;
+        color: #000000;
+    }
+
+    .theme-yellow .table-striped tbody tr:nth-of-type(odd) {
+        background-color: #ffff99;
+    }
+
+    .theme-yellow .table-hover tbody tr:hover {
+        background-color: #ffff66;
+    }
+
+    .theme-yellow .footer {
+        background-color: #000000;
+        color: rgb(255, 255, 0);
+    }
+
+    .theme-yellow .form-control,
+    .theme-yellow .form-select {
+        background-color: #ffff99;
+        border-color: #000000;
+        color: #000000;
+    }
+
+/* ============================================
+   HOVER EFFECTS (All Themes)
+   ============================================ */
+
+/* Card hover effects */
+.card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+    }
+
+/* Button hover effects */
+.btn {
+    transition: all 0.3s ease;
+}
+
+    .btn:hover {
+        transform: scale(1.05);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+/* Link hover effects */
+a {
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+/* Table row hover */
+.table-hover tbody tr {
+    transition: background-color 0.2s ease, transform 0.1s ease;
+    cursor: pointer;
+}
+
+    .table-hover tbody tr:hover {
+        transform: scale(1.01);
+    }
+
+/* Badge hover */
+.badge {
+    transition: transform 0.2s ease;
+}
+
+    .badge:hover {
+        transform: scale(1.1);
+    }
+
+/* ============================================
+   DYNAMIC ELEMENTS
+   ============================================ */
+
+/* 1. Pulse animation */
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.8;
+        transform: scale(1.05);
+    }
+}
+
+.pulse {
+    animation: pulse 2s ease-in-out infinite;
+}
+
+/* 2. Slide-in animation */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.slide-in {
+    animation: slideIn 0.5s ease-out;
+}
+
+/* 3. Bounce effect */
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.bounce {
+    animation: bounce 1s ease-in-out infinite;
+}
+
+/* 4. Rotate animation */
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.rotate {
+    animation: rotate 2s linear infinite;
+}
+
+/* 5. Fade-in animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    animation: fadeIn 0.6s ease-out;
+}
+
+/* ============================================
+   RESPONSIVE FONT SIZES
+   ============================================ */
+
+@media (max-width: 768px) {
+    html {
+        font-size: 90%;
+    }
+}
+
+/* ============================================
+   LAYOUT
+   ============================================ */
+
+.main-content {
+    min-height: calc(100vh - 120px);
+    padding-top: 20px;
+}
+
+.footer {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+}
+
+/* ============================================
+   NAVIGATION
+   ============================================ */
+
+.navbar {
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.nav-link {
+    transition: all 0.2s ease;
+    position: relative;
+}
+
+    .nav-link::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        width: 0;
+        height: 2px;
+        background-color: currentColor;
+        transition: all 0.3s ease;
+        transform: translateX(-50%);
+    }
+
+    .nav-link:hover::after {
+        width: 80%;
+    }
+
+/* Register and Login Links - Orange Color */
+.theme-original .navbar .navbar-nav a[href*="Register"],
+.theme-original .navbar .navbar-nav a[href*="Login"],
+body:not([class*="theme-"]) .navbar .navbar-nav a[href*="Register"],
+body:not([class*="theme-"]) .navbar .navbar-nav a[href*="Login"] {
+    color: rgb(255, 128, 0) !important;
+    font-weight: 500;
+}
+
+    .theme-original .navbar .navbar-nav a[href*="Register"]:hover,
+    .theme-original .navbar .navbar-nav a[href*="Login"]:hover,
+    body:not([class*="theme-"]) .navbar .navbar-nav a[href*="Register"]:hover,
+    body:not([class*="theme-"]) .navbar .navbar-nav a[href*="Login"]:hover {
+        color: rgb(230, 110, 0) !important;
+    }
+
+/* ============================================
+   UTILITIES
+   ============================================ */
+
+.hover-lift {
+    transition: transform 0.3s ease;
+}
+
+    .hover-lift:hover {
+        transform: translateY(-5px);
+    }
+
+.hover-shadow {
+    transition: box-shadow 0.3s ease;
+}
+
+    .hover-shadow:hover {
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+
+/* =========================================
+   BOOTSTRAP OVERRIDES (THE UNIVERSAL FIX)
+   ========================================= */
+
+/* 1. ALERTS */
+.alert {
+    background-color: var(--card-bg) !important;
+    color: var(--text-color) !important;
+    border: 1px solid var(--border-color) !important;
+}
+
+.theme-black .alert-success,
+.theme-black .alert-info {
+    border-left: 5px solid #ffffff !important;
+}
+
+/* 2. FORMS & INPUTS */
+.form-control, .form-select, textarea {
+    background-color: var(--card-bg) !important;
+    color: var(--text-color) !important;
+    border: 1px solid var(--border-color) !important;
+}
+
+    .form-control::placeholder {
+        color: var(--text-color) !important;
+        opacity: 0.5;
+    }
+
+    .form-control:focus, .form-select:focus {
+        background-color: var(--card-bg) !important;
+        color: var(--text-color) !important;
+        border-color: var(--primary-color) !important;
+        box-shadow: 0 0 0 0.25rem rgba(255, 255, 255, 0.1) !important;
+    }
+
+/* 3. CARDS & CONTAINERS */
+.card, .list-group-item {
+    background-color: var(--card-bg) !important;
+    color: var(--text-color) !important;
+    border-color: var(--border-color) !important;
+}
+
+.card-header, .card-footer {
+    background-color: rgba(0,0,0,0.05) !important;
+    border-bottom: 1px solid var(--border-color) !important;
+    color: var(--primary-color) !important;
+    font-weight: bold;
+}
+
+.theme-black .card-header,
+.theme-black .card-footer {
+    background-color: rgba(255,255,255,0.1) !important;
+}
+
+/* 4. TABLES */
+.table {
+    color: var(--text-color) !important;
+    border-color: var(--border-color) !important;
+}
+
+    .table thead th {
+        color: var(--primary-color) !important;
+        border-bottom: 2px solid var(--primary-color) !important;
+    }
+
+.table-hover tbody tr:hover {
+    background-color: var(--hover-bg) !important;
+    color: var(--text-color) !important;
+}
+
+/* 5. MODALS */
+.modal-content {
+    background-color: var(--card-bg) !important;
+    color: var(--text-color) !important;
+    border: 1px solid var(--border-color) !important;
+}
+
+.modal-header, .modal-footer {
+    border-color: var(--border-color) !important;
+}
+
+.btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+.theme-original .btn-close, .theme-yellow .btn-close {
+    filter: none;
+}
+
+/* 6. DROPDOWN ARROWS (Form Selects) */
+.theme-black .form-select {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23ffffff' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e") !important;
+}
+
+.theme-yellow .form-select {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23000000' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e") !important;
+}
+
+/* 7. DROPDOWN MENUS (Admin, Theme, Text Size) - FIXED! */
+.dropdown-menu {
+    background-color: var(--card-bg) !important;
+    color: var(--text-color) !important;
+    border: 1px solid var(--border-color) !important;
+}
+
+.dropdown-item {
+    color: var(--text-color) !important;
+}
+
+    .dropdown-item:hover, .dropdown-item:focus {
+        background-color: var(--hover-bg) !important;
+        color: var(--primary-color) !important;
+    }
+
+/* 8. FORCE BOOTSTRAP CLASSES TO OBEY THEME */
+.bg-white, .bg-light {
+    background-color: var(--card-bg) !important;
+    color: var(--text-color) !important;
+}
+
+.text-dark, .text-muted, .text-secondary {
+    color: var(--text-color) !important;
+    opacity: 0.9;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--primary-color) !important;
+}

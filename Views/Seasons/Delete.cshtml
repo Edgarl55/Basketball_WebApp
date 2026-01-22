@@ -1,0 +1,35 @@
+﻿@model Basketball_WebApp.Models.Season
+
+@{
+    ViewData["Title"] = "Delete Season";
+}
+
+<div class="container mt-4 fade-in">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm border-danger">
+                <div class="card-header bg-danger text-white">
+                    <h4 class="mb-0"><i class="bi bi-exclamation-triangle-fill me-2"></i>Delete Season?</h4>
+                </div>
+                <div class="card-body p-4 text-center">
+                    <h3 class="text-danger mb-3">Are you sure?</h3>
+                    <p class="lead">You are about to delete: <strong>@Model.Name</strong></p>
+                    <p class="text-muted">(@Model.StartYear - @Model.EndYear)</p>
+
+                    <div class="alert alert-warning mt-3">
+                        <i class="bi bi-exclamation-circle me-2"></i>
+                        <strong>Warning:</strong> This will also delete all <u>Standings/Stats</u> associated with this season!
+                    </div>
+
+                    <form asp-action="Delete">
+                        <input type="hidden" asp-for="SeasonId" />
+                        <div class="d-flex justify-content-center gap-3 mt-4">
+                            <a asp-action="Manage" class="btn btn-secondary px-4">Cancel</a>
+                            <button type="submit" class="btn btn-danger px-4">Confirm Delete</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

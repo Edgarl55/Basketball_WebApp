@@ -1,0 +1,47 @@
+﻿@{
+    ViewData["Title"] = "Upload Standings";
+}
+
+<div class="container mt-4 fade-in">
+    <h2 class="mb-4 text-danger"><i class="bi bi-file-earmark-spreadsheet me-2"></i>Import Standings</h2>
+
+    @if (ViewBag.Success != null)
+    {
+        <div class="alert alert-success">@ViewBag.Success</div>
+    }
+    @if (ViewBag.Errors != null)
+    {
+        <div class="alert alert-warning">
+            <ul>
+                @foreach (var err in ViewBag.Errors)
+                {
+                    <li>@err</li>
+                }
+            </ul>
+        </div>
+    }
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card shadow-sm p-4">
+                <form method="post" enctype="multipart/form-data" asp-action="UploadCSV">
+                    @Html.AntiForgeryToken()
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Select CSV File</label>
+                        <input type="file" name="file" class="form-control" accept=".csv" required />
+                    </div>
+                    <button type="submit" class="btn btn-success w-100">Upload</button>
+                    <a asp-action="DownloadTemplate" class="btn btn-link mt-2 d-block text-center">Download Template</a>
+                </form>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="alert alert-info">
+                <strong>Format:</strong> TeamName, SeasonName, GP, W, L, Pts<br />
+                <strong>Example:</strong><br />
+                Zalgiris, 2023-2024, 34, 18, 16, 36<br />
+                Real Madrid, 2023-2024, 34, 27, 7, 54
+            </div>
+        </div>
+    </div>
+</div>

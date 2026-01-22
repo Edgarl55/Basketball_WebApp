@@ -1,0 +1,59 @@
+﻿@{
+    ViewData["Title"] = "Import Seasons";
+}
+
+<div class="container mt-4 fade-in">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-header bg-success text-white">
+                    <h4 class="mb-0"><i class="bi bi-file-earmark-spreadsheet me-2"></i>Import Seasons</h4>
+                </div>
+                <div class="card-body p-4">
+
+                    @if (ViewBag.Success != null)
+                    {
+                        <div class="alert alert-success">
+                            <i class="bi bi-check-circle-fill me-2"></i>@ViewBag.Success
+                        </div>
+                        <div class="d-grid">
+                            <a asp-action="Manage" class="btn btn-primary">Go to Manage List</a>
+                        </div>
+                    }
+                    else
+                    {
+                        @if (ViewBag.Error != null)
+                        {
+                            <div class="alert alert-danger">
+                                <i class="bi bi-exclamation-triangle-fill me-2"></i>@ViewBag.Error
+                            </div>
+                        }
+
+                        <form method="post" enctype="multipart/form-data" asp-action="UploadCSV">
+                            @Html.AntiForgeryToken()
+
+                            <div class="mb-4">
+                                <label class="form-label fw-bold">Select CSV File</label>
+                                <input type="file" name="file" class="form-control" accept=".csv" required />
+                                <div class="form-text mt-2">
+                                    Expected format: <code>Name,StartYear</code><br />
+                                    Example: <code>2023-2024,2023</code>
+                                </div>
+                            </div>
+
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-success">
+                                    <i class="bi bi-cloud-upload me-2"></i>Upload Data
+                                </button>
+                                <a asp-action="DownloadTemplate" class="btn btn-outline-secondary">
+                                    <i class="bi bi-download me-2"></i>Download Template
+                                </a>
+                                <a asp-action="Manage" class="btn btn-link text-decoration-none text-muted">Cancel</a>
+                            </div>
+                        </form>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

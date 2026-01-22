@@ -1,0 +1,118 @@
+﻿@model IEnumerable<Basketball_WebApp.Models.Team>
+
+@{
+    ViewData["Title"] = "Teams";
+    int currentPage = ViewBag.CurrentPage;
+    int totalPages = ViewBag.TotalPages;
+}
+
+<div class="container mt-4 fade-in">
+    <div class="row align-items-center mb-4">
+        <div class="col-md-4">
+            <h2 class="fw-bold text-primary"><i class="bi bi-people-fill me-2"></i>Teams</h2>
+        </div>
+
+        <div class="col-md-8">
+            <form asp-action="Index" method="get" class="d-flex gap-2 justify-content-md-end">
+
+                <select name="countryId" class="form-select shadow-sm" asp-items="ViewBag.Countries"
+                        style="max-width: 200px; background-color: #ffffff !important; color: #000000 !important; border: 1px solid #ced4da;">
+                    <option value="">All Countries</option>
+                </select>
+
+                <input type="text" name="searchString" value="@ViewBag.SearchString" class="form-control shadow-sm"
+                       placeholder="Search team..."
+                       style="max-width: 250px; background-color: #ffffff !important; color: #000000 !important; border: 1px solid #ced4da;" />
+
+                <button type="submit" class="btn btn-primary shadow-sm">
+                    <i class="bi bi-search"></i>
+                </button>
+                <a asp-action="Index" class="btn btn-outline-secondary shadow-sm" title="Reset"
+                   style="background-color: #ffffff !important; color: #000000 !important; border: 1px solid #6c757d;">
+                    <i class="bi bi-x-lg"></i>
+                </a>
+            </form>
+        </div>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info text-center shadow-sm"
+             style="background-color: #ffffff !important; color: #000000 !important; border: 1px solid #bee5eb;">
+            <i class="bi bi-info-circle me-2"></i>No teams found.
+        </div>
+    }
+    else
+    {
+        <div class="card shadow-sm border-0" style="background-color: #ffffff !important;">
+            <div class="card-body p-0">
+                <div class="table-responsive">
+
+                    <table class="table table-hover mb-0 align-middle" style="color: #000000 !important;">
+                        <thead class="text-uppercase" style="border-bottom: 2px solid var(--primary-color);">
+                            <tr>
+                                <th class="ps-4 py-3 text-primary">Team Name</th>
+                                <th class="py-3 text-primary">League</th>
+                                <th class="py-3 text-primary">City</th>
+                                <th class="py-3 text-primary">Arena</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr onclick="location.href='@Url.Action("Details", "Teams", new { id = item.TeamId })'" style="cursor: pointer;">
+                                    <td class="ps-4 fw-bold">
+                                        @if (!string.IsNullOrEmpty(item.LogoUrl))
+                                        {
+                                            <img src="@item.LogoUrl" alt="logo" style="width: 30px; height: 30px; object-fit: contain;" class="me-2" />
+                                        }
+                                        else
+                                        {
+                                            <i class="bi bi-shield-shaded me-2 text-secondary" style="font-size: 1.2rem;"></i>
+                                        }
+                                        <span style="color: #000000 !important;">@Html.DisplayFor(modelItem => item.Name)</span>
+                                    </td>
+                                    <td>
+                                        <span class="badge shadow-sm bg-primary text-white">
+                                            @Html.DisplayFor(modelItem => item.League.Abbreviation)
+                                        </span>
+                                    </td>
+                                    <td style="color: #000000 !important;">@Html.DisplayFor(modelItem => item.City)</td>
+                                    <td style="color: #000000 !important; opacity: 0.8;">
+                                        @Html.DisplayFor(modelItem => item.Arena)
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    }
+
+    @if (totalPages > 1)
+    {
+        <nav aria-label="Page navigation" class="mt-4">
+            <ul class="pagination justify-content-center">
+                <li class="page-item @(currentPage == 1 ? "disabled" : "")">
+                    <a class="page-link shadow-sm" asp-route-page="@(currentPage - 1)" asp-route-searchString="@ViewBag.SearchString" asp-route-countryId="@ViewBag.SelectedCountryId"
+                       style="background-color: #ffffff !important; color: #000000 !important; border: 1px solid #dee2e6;">Previous</a>
+                </li>
+                @for (int i = 1; i <= totalPages; i++)
+                {
+                    <li class="page-item @(currentPage == i ? "active" : "")">
+                        <a class="page-link shadow-sm @(currentPage == i ? "bg-primary border-primary text-white" : "")"
+                           asp-route-page="@i"
+                           asp-route-searchString="@ViewBag.SearchString"
+                           asp-route-countryId="@ViewBag.SelectedCountryId"
+                           style="@(currentPage == i ? "" : "background-color: #ffffff !important; color: #000000 !important; border: 1px solid #dee2e6;")">@i</a>
+                    </li>
+                }
+                <li class="page-item @(currentPage == totalPages ? "disabled" : "")">
+                    <a class="page-link shadow-sm" asp-route-page="@(currentPage + 1)" asp-route-searchString="@ViewBag.SearchString" asp-route-countryId="@ViewBag.SelectedCountryId"
+                       style="background-color: #ffffff !important; color: #000000 !important; border: 1px solid #dee2e6;">Next</a>
+                </li>
+            </ul>
+        </nav>
+    }
+</div>

@@ -1,0 +1,41 @@
+﻿@model Basketball_WebApp.Models.TeamStanding
+@{
+    ViewData["Title"] = "Add Standing";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm col-md-8 mx-auto">
+        <div class="card-body p-4">
+            <h2 class="mb-4 text-primary">Add Team Stats</h2>
+            <form asp-action="Create">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold">Team</label>
+                        <select asp-for="TeamId" class="form-select" asp-items="ViewBag.Teams"></select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold">Season</label>
+                        <select asp-for="SeasonId" class="form-select" asp-items="ViewBag.Seasons"></select>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-3"><label class="form-label">GP</label><input asp-for="GamesPlayed" class="form-control" /></div>
+                    <div class="col-md-3"><label class="form-label">Wins</label><input asp-for="Wins" class="form-control" /></div>
+                    <div class="col-md-3"><label class="form-label">Losses</label><input asp-for="Losses" class="form-control" /></div>
+                    <div class="col-md-3"><label class="form-label">Points</label><input asp-for="Points" class="form-control" /></div>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100">Save Stats</button>
+            </form>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+}

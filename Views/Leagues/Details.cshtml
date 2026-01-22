@@ -1,0 +1,127 @@
+﻿@model Basketball_WebApp.Models.League
+
+@{
+    ViewData["Title"] = Model.Name;
+    var initialStandings = ViewBag.InitialStandings as IEnumerable<Basketball_WebApp.Models.TeamStanding>;
+}
+
+<div class="container mt-4 fade-in">
+    <div class="card shadow border-0 mb-4" style="background: linear-gradient(135deg, var(--primary-color) 0%, #2a5298 100%); color: white !important;">
+        <div class="card-body p-4 d-flex align-items-center">
+            @if (!string.IsNullOrEmpty(Model.LogoUrl))
+            {
+                <div class="p-2 rounded-circle shadow-sm me-4" style="background-color: rgba(255,255,255,0.9); width: 80px; height: 80px; display: flex; align-items: center; justify-content: center;">
+                    <img src="@Model.LogoUrl" alt="@Model.Name" style="max-width: 60px; max-height: 60px; object-fit: contain;">
+                </div>
+            }
+            <div>
+                <h6 class="text-uppercase mb-1" style="color: rgba(255,255,255,0.8);">
+                    @if(Model.Country != null) 
+                    {
+                         @Model.Country.Name <img src="https://flagcdn.com/24x18/@(Model.Country.Alpha2Code.ToLower()).png" class="ms-1" style="vertical-align: middle;" />
+                    }
+                </h6>
+                <h1 class="display-6 fw-bold mb-0" style="color: white !important;">@Model.Name</h1>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card shadow-sm mb-4">
+                <div class="card-header py-3 d-flex justify-content-between align-items-center" style="border-bottom: 1px solid var(--border-color);">
+                    <h5 class="mb-0 fw-bold" style="color: var(--primary-color);"><i class="bi bi-table me-2"></i>Standings</h5>
+                    
+                    <div class="d-flex align-items-center">
+                        <label class="me-2 small fw-bold">Season:</label>
+                        <select id="seasonSelector" class="form-select form-select-sm" style="width: 140px;">
+                            @if (ViewBag.Seasons != null)
+                            {
+                                foreach (var item in (SelectList)ViewBag.Seasons)
+                                {
+                                    if (item.Value == ViewBag.CurrentSeasonId.ToString())
+                                    {
+                                        <option value="@item.Value" selected>@item.Text</option>
+                                    }
+                                    else
+                                    {
+                                        <option value="@item.Value">@item.Text</option>
+                                    }
+                                }
+                            }
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="card-body p-0">
+                    <div id="loadingSpinner" class="text-center p-5 d-none">
+                        <div class="spinner-border text-primary" role="status"></div>
+                        <p class="mt-2 text-muted">Updating stats...</p>
+                    </div>
+
+                    <div id="standingsContainer">
+                        @if (initialStandings != null && initialStandings.Any())
+                        {
+                            <partial name="_StandingsTable" model="initialStandings" />
+                        }
+                        else
+                        {
+                            <div class="p-4 text-center text-muted">
+                                <i class="bi bi-inbox me-2"></i>No standings available.
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card shadow-sm border-0">
+                <div class="card-header fw-bold">
+                    <i class="bi bi-info-circle-fill me-2"></i>League Info
+                </div>
+                <div class="card-body">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                            <span style="opacity: 0.8;">Abbreviation</span>
+                            <span class="fw-bold">@Model.Abbreviation</span>
+                        </li>
+                    </ul>
+                    <div class="mt-4">
+                        <a asp-action="Index" class="btn btn-outline-secondary w-100 btn-sm">
+                            <i class="bi bi-arrow-left me-1"></i>Back to Leagues
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            $('#seasonSelector').change(function () {
+                var seasonId = $(this).val();
+                var leagueId = '@Model.LeagueId';
+                $('#standingsContainer').css('opacity', '0.3');
+                $('#loadingSpinner').removeClass('d-none');
+                $.ajax({
+                    url: '@Url.Action("GetStandings", "Leagues")',
+                    type: 'GET',
+                    data: { leagueId: leagueId, seasonId: seasonId },
+                    success: function (result) {
+                        $('#standingsContainer').html(result);
+                        $('#standingsContainer').css('opacity', '1');
+                        $('#loadingSpinner').addClass('d-none');
+                    },
+                    error: function () {
+                        alert('Error loading standings.');
+                        $('#standingsContainer').css('opacity', '1');
+                        $('#loadingSpinner').addClass('d-none');
+                    }
+                });
+            });
+        });
+    </script>
+}

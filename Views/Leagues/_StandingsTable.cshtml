@@ -1,0 +1,70 @@
+﻿@model IEnumerable<Basketball_WebApp.Models.TeamStanding>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-warning text-center mt-3">
+        <i class="bi bi-info-circle me-2"></i>No data.
+    </div>
+}
+else
+{
+    <div class="table-responsive mt-3">
+        <table class="table table-sm table-hover align-middle shadow-sm mb-0" style="font-size: 0.9rem;">
+            <thead class="text-uppercase" style="font-size: 0.75rem; letter-spacing: 1px; opacity: 0.8;">
+                <tr>
+                    <th class="ps-3" style="width: 50px;">#</th>
+                    <th>Team</th>
+                    <th class="text-center">GP</th>
+                    <th class="text-center text-success">W</th>
+                    <th class="text-center text-danger">L</th>
+                    <th class="text-center d-none d-md-table-cell">+/-</th>
+                    <th class="text-center fw-bold">PTS</th>
+                </tr>
+            </thead>
+            <tbody>
+                @{
+                    int rank = 1;
+                }
+                @foreach (var item in Model)
+                {
+                    var rowClass = rank <= 8 ? "table-success-soft" : "";
+
+                    <tr class="@rowClass border-bottom">
+                        <td class="ps-3 fw-bold" style="opacity: 0.7;">@rank</td>
+                        <td>
+                            @if (!string.IsNullOrEmpty(item.Team.LogoUrl))
+                            {
+                                <img src="@item.Team.LogoUrl" alt="logo" class="me-2" style="width: 20px; height: 20px; object-fit: contain;">
+                            }
+                            @* Updated: Clickable Team Name Link *@
+                            <a asp-controller="Teams" asp-action="Details" asp-route-id="@item.TeamId" class="text-decoration-none fw-bold" style="color: inherit;">
+                                @item.Team.Name
+                            </a>
+                        </td>
+                        <td class="text-center" style="opacity: 0.8;">@item.GamesPlayed</td>
+                        <td class="text-center fw-bold text-success">@item.Wins</td>
+                        <td class="text-center fw-bold text-danger">@item.Losses</td>
+
+                        @{
+                            var diff = (item.GoalsFor ?? 0) - (item.GoalsAgainst ?? 0);
+                            var diffColor = diff >= 0 ? "text-success" : "text-danger";
+                            var diffSign = diff > 0 ? "+" : "";
+                        }
+                        <td class="text-center d-none d-md-table-cell @diffColor small">
+                            @diffSign@diff
+                        </td>
+
+                        <td class="text-center fw-bolder">@item.Points</td>
+                    </tr>
+                    rank++;
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+<style>
+    .table-success-soft {
+        background-color: rgba(25, 135, 84, 0.1);
+    }
+</style>
